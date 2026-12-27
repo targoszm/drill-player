@@ -1,0 +1,17 @@
+{
+  "source_site": "appgprj_6af57c0995c88191ad253d2aed5d7d83",
+  "source_url": "https://seedcorn-drill-player.skillstudioai.chatgpt.site",
+  "export_source": "Published self-contained HTML; hosting challenge script removed",
+  "type": "static PWA",
+  "bundled_audio": false,
+  "features": [
+    "text-input",
+    "voice-selection",
+    "timestamped-elevenlabs-speech",
+    "question-answer-pauses",
+    "id3-marker-export",
+    "karaoke",
+    "installable-pwa"
+  ],
+  "hosted_site_updated": false
+}

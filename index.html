@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1D4FD7">
+<title>Drill Player</title>
+<style>
+:root{--blue:#1D4FD7;--ink:#0b1120;--s500:#64748b;--s300:#cbd5e1;--s200:#e2e8f0;--s100:#f1f5f9;--s50:#f8fafc;--green:#15803d;--red:#dc2626;--amber:#b45309}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--s50);color:var(--ink);display:flex;flex-direction:column;max-width:640px;margin:0 auto;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
+h1{font-size:20px;letter-spacing:-.02em;color:var(--blue);margin:12px 0 8px}
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+.tab{flex:1;padding:12px 6px;border-radius:12px;border:2px solid var(--s200);background:#fff;font-weight:700;font-size:15px;color:var(--ink);text-align:center}
+.tab.on{border-color:var(--blue);background:#eff6ff;color:var(--blue)}
+.tab small{display:block;font-weight:500;font-size:11px;color:var(--s500);margin-top:2px}
+.card{background:#fff;border:2px solid var(--s200);border-radius:20px;padding:18px 16px;min-height:170px;display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:center}
+.meta{font-size:13px;font-weight:700;color:var(--s500);letter-spacing:.06em;text-transform:uppercase}
+.q{font-size:28px;font-weight:800;line-height:1.15;letter-spacing:-.02em}
+.a{font-size:26px;font-weight:800;line-height:1.15;color:var(--green);min-height:34px}
+.a.waiting{color:var(--s500);background:var(--s100);border-radius:10px;padding:12px;font-size:17px;font-weight:600;line-height:1.4}
+.section-note{font-size:16px;line-height:1.5;color:var(--s500)}
+.answer-toggle{padding:10px 14px;border:2px solid var(--s200);background:white;border-radius:10px;color:var(--blue);font:inherit;font-weight:700;align-self:center}
+.bar{height:8px;background:var(--s200);border-radius:99px;margin:10px 0;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--blue)}
+.btn{border:0;border-radius:18px;font-weight:800;color:#fff;background:var(--blue);display:flex;align-items:center;justify-content:center;gap:10px;touch-action:manipulation;user-select:none}
+.btn:active{transform:scale(.97);filter:brightness(.92)}
+.repeat{width:100%;height:104px;font-size:29px;margin:6px 0}
+.row{display:flex;gap:10px;margin:6px 0}
+.row .btn{flex:1;height:84px;font-size:26px}
+.grey{background:#334155}
+.ok{background:var(--green)}.no{background:var(--red)}
+.chips{display:flex;gap:8px;margin:6px 0;flex-wrap:wrap}
+.chip{padding:10px 14px;border-radius:99px;border:2px solid var(--s200);background:#fff;font-weight:700;font-size:14px}
+.chip.on{background:#eff6ff;border-color:var(--blue);color:var(--blue)}
+.picker{border:3px dashed var(--s300);border-radius:20px;background:#fff;padding:26px 16px;text-align:center}
+.picker p{color:var(--s500);margin-top:8px;font-size:14px;line-height:1.4}
+.picker label{display:inline-block;margin-top:14px;padding:16px 22px;background:var(--blue);color:#fff;border-radius:14px;font-weight:800;font-size:18px}
+input[type=file]{display:none}
+.list{margin:10px 0 16px;border:2px solid var(--s200);border-radius:16px;background:#fff;overflow:hidden}
+.list summary{padding:14px;font-weight:800;cursor:pointer}
+.item{padding:12px 14px;border-top:1px solid var(--s200);font-size:15px;display:flex;gap:10px;align-items:center}
+.item b{color:var(--blue);min-width:34px}
+.item.cur{background:#eff6ff}
+.item .flag{margin-left:auto;color:var(--red);font-weight:800}
+.tip{font-size:13px;color:var(--s500);line-height:1.4;margin:6px 0 14px}
+.warn{background:#fff7ed;border:2px solid #fdba74;color:#9a3412;border-radius:14px;padding:12px;font-size:14px;margin:8px 0}
+.hidden{display:none}
+.kara{position:relative;font-size:23px;line-height:1.5;font-weight:600;text-align:left;max-height:36vh;overflow-y:auto;color:#94a3b8;scroll-behavior:smooth}
+.kara span{padding:1px 2px;border-radius:5px}
+.kara span.d{color:#0b1120}
+.kara span.n{background:#1D4FD7;color:#fff}
+
+.generator{margin:0 0 16px;background:white;border:2px solid var(--s200);border-radius:16px;padding:14px}
+.generator summary{font-size:18px;font-weight:800;cursor:pointer;color:var(--blue)}
+.generator fieldset{border:0;min-width:0}.generator label{display:block;font-size:15px;font-weight:700;margin:14px 0 6px}
+.generator input,.generator select,.generator textarea{display:block;width:100%;border:2px solid var(--s300);border-radius:10px;padding:12px;font:inherit;font-size:16px;background:white;color:var(--ink)}
+.generator textarea{min-height:220px;resize:vertical;line-height:1.5}.generator p{font-size:14px;line-height:1.5;margin:10px 0;color:var(--s500)}
+.generator .gen-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.generator button,.generator .gen-download{padding:12px 16px;min-height:46px;font-size:15px;border-radius:12px;border:2px solid var(--s200);font-weight:700;background:white;color:var(--blue);text-decoration:none}
+.generator #generateDrill,.generator .gen-download{background:var(--blue);color:white;border-color:var(--blue)}
+.generator button:disabled{opacity:.55}.generator :focus-visible{outline:3px solid #93c5fd;outline-offset:3px}
+#genStatus{color:var(--ink);white-space:pre-wrap}#reviewPlan{color:var(--ink)}
+</style>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+<h1>Drill Player</h1>
+
+<details class="generator" id="generator">
+ <summary>Create a drill from text</summary>
+ <p>Paste your script, choose an ElevenLabs voice, and download an MP3 with built-in question and word markers.</p>
+ <fieldset id="generatorFields">
+  <label for="genTitle">Drill title</label><input id="genTitle" maxlength="100" placeholder="My practice drill" autocomplete="off">
+  <label for="genMode">Practice mode</label><select id="genMode"><option value="qa">Question and answer</option><option value="pitch">Speech practice with karaoke</option></select>
+  <p id="formatHint"></p>
+  <label for="genText">Your text</label><textarea id="genText" maxlength="6000" placeholder="Q: What should change when an SOP changes?&#10;A: The related training.&#10;&#10;Q: Who approves the update?&#10;A: The designated reviewer."></textarea>
+  <p id="genCount"></p>
+  <div id="pauseField"><label for="genPause">Pause before each answer (seconds)</label><input id="genPause" type="number" min="1" max="15" value="5"></div>
+  <details><summary style="font-size:15px">Connect ElevenLabs for this session</summary>
+   <p>The ElevenCreative connection in ChatGPT cannot be reused by an independent website. Use an ElevenLabs API key with Voices read and Text to Speech permissions. It is sent only to api.elevenlabs.io, and is never saved by this app.</p>
+   <label for="elevenKey">ElevenLabs API key</label><input id="elevenKey" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Session-only API key">
+   <div class="gen-buttons"><button type="button" id="forgetKey">Clear key</button><a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener noreferrer">Open ElevenLabs API settings</a></div>
+  </details>
+  <div class="gen-buttons"><button type="button" id="loadVoices">Load my voices</button></div>
+  <label for="genVoice">Voice</label><select id="genVoice"><option value="">Load voices first</option></select>
+  <div class="gen-buttons"><button type="button" id="previewVoice" disabled>Preview selected voice</button><button type="button" id="reviewDrill">Review drill</button></div>
+ </fieldset>
+ <p id="reviewPlan"></p>
+ <p>Your text is sent to ElevenLabs when you select Generate. Generation uses your ElevenLabs credits. Download and playback work without a key.</p>
+ <div class="gen-buttons"><button type="button" id="generateDrill">Generate drill MP3</button><button type="button" id="cancelGenerate" hidden>Stop</button></div>
+ <p id="genStatus" role="status" aria-live="polite"></p>
+ <div id="genResult" hidden><div class="gen-buttons"><a class="gen-download" id="downloadDrill">Download MP3 with markers</a><button type="button" id="loadGenerated">Load into player</button></div></div>
+</details>
+
+<div class="tabs" id="tabs"></div>
+
+<div id="pick" class="picker">
+  <b style="font-size:20px">Pick your drill file</b>
+  <p>Choose a drill MP3 with embedded question markers. Your audio stays on this device and is not uploaded to a server.</p>
+  <label for="file">Choose audio file</label>
+  <input id="file" type="file" accept="audio/*,.mp3" multiple>
+  <p id="pickmsg"></p>
+</div>
+
+<div id="player" class="hidden">
+  <div class="meta" id="count">Question 0 of 0</div>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="card">
+    <div class="meta" id="kind"></div>
+    <div class="q" id="q">Press play</div>
+    <div class="a hidden" id="a"></div>
+    <button id="revealAnswer" class="answer-toggle hidden" type="button">Show answer</button>
+    <p id="sectionNote" class="section-note hidden"></p>
+    <div class="kara hidden" id="kara"></div>
+    <label id="syncPanel" class="hidden" style="font-size:13px;color:var(--s500)">Highlight timing: <output id="syncValue">0.0 s</output><input id="syncOffset" type="range" min="-3" max="3" step="0.1" value="0" style="width:100%;margin:10px 0"><span>Negative: highlight earlier · Positive: highlight later</span><button id="syncReset" type="button" class="chip" style="margin:8px">Reset</button></label>
+  </div>
+  <button class="btn repeat" id="repeat">⟲ REPEAT QUESTION</button>
+  <div class="row">
+    <button class="btn grey" id="prev">⏮</button>
+    <button class="btn" id="play" style="flex:1.6">▶ PLAY</button>
+    <button class="btn grey" id="next">⏭</button>
+  </div>
+  <div class="row">
+    <button class="btn ok" id="got">✓ Got it</button>
+    <button class="btn no" id="hard">✗ Hard</button>
+  </div>
+  <div class="chips">
+    <span class="chip" id="only">Only my hard ones (0)</span>
+    <span class="chip" id="sp1">1×</span><span class="chip" id="sp2">1.15×</span><span class="chip" id="sp3">1.3×</span>
+  </div>
+  <div class="tip">In the car: the steering-wheel or Bluetooth <b>previous</b> button repeats the question. <b>Next</b> skips to the next one. Please set it up while parked.</div>
+  <details class="list"><summary>Drill text</summary><div id="items"></div></details>
+  <div style="margin:4px 0 12px;font-size:13px"><a href="#" id="again" style="color:var(--blue);font-weight:700">Pick a different file</a></div>
+</div>
+
+<div id="error" role="status" class="warn hidden"></div>
+<audio id="au" preload="metadata"></audio>
+<script>
+const $=id=>document.getElementById(id);
+const au=$('au');
+let answerRevealed=false;
+let tracks=Object.create(null),cur=null,blocks=[],qa=[],idx=-1,hardSet=new Set(),onlyHard=false,wake=null;
+const DB='drillplayer';
+function notice(message){$('error').textContent=message;$('error').classList.toggle('hidden',!message)}
+function validMeta(m){return m&&typeof m.id==='string'&&Array.isArray(m.b)&&m.b.length>0&&m.b.length<10000&&m.b.every(x=>Array.isArray(x)&&typeof x[0]==='string'&&Number.isFinite(x[1])&&Number.isFinite(x[4])&&x[4]>=x[1])&&(!m.k||(Array.isArray(m.k)&&m.k.length<100000&&m.k.every(w=>Array.isArray(w)&&typeof w[0]==='string'&&Number.isFinite(w[1]))))}
+async function safePlay(){if(!cur||!au.src)return;try{await au.play();notice('')}catch(e){if(e.name!=='AbortError')notice('Playback could not start. Tap Play again or choose the audio file again.')}}
+function idb(){return new Promise((res,rej)=>{let r;try{r=indexedDB.open(DB,1)}catch(e){rej(e);return}const timer=setTimeout(()=>rej(new Error('Storage unavailable')),2500);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('f'))r.result.createObjectStore('f')};r.onsuccess=()=>{clearTimeout(timer);res(r.result)};r.onerror=()=>{clearTimeout(timer);rej(r.error)};r.onblocked=()=>{clearTimeout(timer);rej(new Error('Storage blocked'))}})}
+async function idbSet(k,v){let d;try{d=await idb();return await new Promise(resolve=>{const t=d.transaction('f','readwrite');t.objectStore('f').put(v,k);t.oncomplete=()=>resolve(true);t.onerror=t.onabort=()=>resolve(false)})}catch(e){return false}finally{if(d)d.close()}}
+async function idbAll(){let d;try{d=await idb();return await new Promise(resolve=>{const out=Object.create(null),t=d.transaction('f'),c=t.objectStore('f').openCursor();c.onsuccess=()=>{const x=c.result;if(x){if(validMeta(x.value?.meta)&&x.value.blob instanceof Blob)out[x.key]=x.value;x.continue()}};t.oncomplete=()=>resolve(out);t.onerror=t.onabort=()=>resolve({})})}catch(e){return {}}finally{if(d)d.close()}}
+function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+async function readMarkers(file){
+  const buf=await file.slice(0,400000).arrayBuffer();const u=new Uint8Array(buf);
+  if(String.fromCharCode(u[0],u[1],u[2])!=='ID3')return null;
+  const ver=u[3];const size=((u[6]&127)<<21)|((u[7]&127)<<14)|((u[8]&127)<<7)|(u[9]&127);
+  let p=10;const end=Math.min(10+size,u.length);
+  while(p+10<=end){
+    const id=String.fromCharCode(u[p],u[p+1],u[p+2],u[p+3]);if(!/^[A-Z0-9]{4}$/.test(id))break;
+    const fs=ver===4?((u[p+4]&127)<<21)|((u[p+5]&127)<<14)|((u[p+6]&127)<<7)|(u[p+7]&127):(u[p+4]*16777216+(u[p+5]<<16)+(u[p+6]<<8)+u[p+7]);
+    const d=u.subarray(p+10,p+10+fs);
+    if(id==='TXXX'||id==='COMM'){
+      const enc=d[0];let q=id==='COMM'?4:1;
+      if(enc===0||enc===3){while(q<d.length&&d[q]!==0)q++;q++}
+      else{while(q+1<d.length&&!(d[q]===0&&d[q+1]===0))q+=2;q+=2}
+      const txt=new TextDecoder(enc===3?'utf-8':enc===0?'iso-8859-1':'utf-16le').decode(d.subarray(q)).replace(/\0+$/,'');
+      if(txt.startsWith('{"v":1')){try{return JSON.parse(txt)}catch(e){}}
+    }
+    p+=10+fs;
+  }
+  return null;
+}
+async function addFile(f){
+  const m=await readMarkers(f);
+  if(!validMeta(m)){$('pickmsg').textContent='No markers found in '+f.name+'. Use the "with_markers" files.';return false}
+  tracks[m.id]={meta:m,blob:f};
+  const saved=await idbSet(m.id,{meta:m,blob:f});if(!saved)notice('Audio is ready. This browser cannot save it for next time; keep this page open.');
+  return true;
+}
+function renderTabs(){
+  const ids=Object.keys(tracks);$('tabs').innerHTML='';
+  ids.forEach(id=>{const t=tracks[id].meta;const b=document.createElement('button');b.className='tab'+(cur===id?' on':'');b.innerHTML=t.title+'<small>'+t.sub+'</small>';b.onclick=()=>select(id);$('tabs').appendChild(b)});
+}
+function select(id){
+  if(!tracks[id]||!validMeta(tracks[id].meta)||!(tracks[id].blob instanceof Blob)){notice("Choose the audio file again; its saved data is invalid.");return}
+  stopKara();
+  cur=id;syncOffset=Number(ls('sync_'+id))||0;$('syncOffset').value=syncOffset;$('syncValue').textContent=syncOffset.toFixed(1)+' s';const t=tracks[id];au.pause();
+  if(au.dataset.url)URL.revokeObjectURL(au.dataset.url);
+  const url=URL.createObjectURL(t.blob);au.dataset.url=url;au.src=url;au.load();
+  blocks=t.meta.b.map(x=>({kind:x[0],start:x[1],ans:x[2],again:x[3],end:x[4],q:x[5],a:x[6]}));
+  qa=blocks.filter(b=>b.kind==='q');
+  hardSet=new Set(Array.isArray(ls('hard_'+id))?ls('hard_'+id):[]);onlyHard=false;idx=-1;answerRevealed=false;
+  $('pick').classList.add('hidden');$('player').classList.remove('hidden');
+  renderTabs();renderItems();ui(0);updateOnly();
+}
+function nav(){return blocks.filter(b=>b.kind==='q'||b.kind==='t'||b.kind==='c'||b.kind==='p')}
+function blockAt(t){let r=-1;for(let i=0;i<blocks.length;i++){if(blocks[i].start<=t+0.05)r=i;else break}return r}
+function ui(t){
+  const i=blockAt(t);const b=blocks[i];
+  if(!b){$('q').textContent='Press Play to start this drill';$('a').className='a hidden';$('a').textContent='';$('revealAnswer').classList.add('hidden');$('kind').textContent='';$('sectionNote').textContent='Choose Play to begin, or select a section from Drill text.';$('sectionNote').classList.remove('hidden');return}
+  if(idx!==i)answerRevealed=false;
+  let kind='',qn='';
+  if(b.kind==='q'){const n=qa.indexOf(b)+1;qn='Question '+n+' of '+qa.length;kind=(b.again&&t>=b.again)?'Again':'Listen, then answer out loud'}
+  else if(b.kind==='p'){const ps=blocks.filter(x=>x.kind==='p');qn=(tracks[cur].meta.unit||'Part')+' '+(ps.indexOf(b)+1)+' of '+ps.length;kind='Listen. Say it out loud with me';$('prog').style.width=(100*ps.indexOf(b)/Math.max(1,ps.length-1))+'%'}else if(b.kind==='t'){qn='Teaching';kind='Listen'}else if(b.kind==='c'){qn='Say it with me';kind=''}else{qn='Introduction';kind='Listen'}
+  $('count').textContent=qn||$('count').textContent;
+  if(b.kind==='q'){$('prog').style.width=(100*qa.indexOf(b)/Math.max(1,qa.length-1))+'%'}
+  $('kind').textContent=kind;$('q').textContent=b.q||(b.kind==='q'?'Question '+(qa.indexOf(b)+1):'Listen to this section');
+  const isQuestion=b.kind==='q';
+  const hasAnswer=isQuestion&&typeof b.a==='string'&&b.a.trim().length>0;
+  const timedAnswer=Number.isFinite(b.ans)&&t>=b.ans;
+  const showAns=hasAnswer&&(timedAnswer||answerRevealed);
+  $('a').className='a'+(!isQuestion?' hidden':showAns?'':' waiting');
+  $('a').textContent=!isQuestion?'':showAns?b.a:hasAnswer?'Answer appears after your response.':'This file has no answer text.';
+  $('revealAnswer').classList.toggle('hidden',!hasAnswer||timedAnswer);
+  $('revealAnswer').textContent=answerRevealed?'Hide answer':'Show answer';
+  let note='';
+  if(b.kind==='s')note='Press Play to hear the introduction, or Next to start the questions.';
+  else if(b.kind==='p'&&!(tracks[cur].meta.k||[]).some(w=>w[1]>=b.start&&w[1]<b.end))note='This file has section titles but no timed transcript for this part. The player can show only the text embedded in the audio file.';
+  $('sectionNote').textContent=note;$('sectionNote').classList.toggle('hidden',!note);
+  if(b.kind==='q'){const f=hardSet.has(qa.indexOf(b));$('hard').textContent=f?'✗ Hard (marked)':'✗ Hard'}
+  document.querySelectorAll('.item').forEach(e=>e.classList.toggle('cur',e.dataset.i==i));
+  if(idx!==i){idx=i;setMeta(b);buildKara(b)}
+}
+let kSp=[],kSt=[],kCur=-2,syncOffset=0;
+$('syncOffset').oninput=()=>{syncOffset=Number($('syncOffset').value);$('syncValue').textContent=syncOffset.toFixed(1)+' s';ls('sync_'+cur,syncOffset)};
+$('syncReset').onclick=()=>{$('syncOffset').value=0;$('syncOffset').oninput()};
+function buildKara(b){
+  const el=$('kara');kSp=[];kSt=[];kCur=-2;el.innerHTML='';
+  const K=tracks[cur]&&tracks[cur].meta.k;
+  $('syncPanel').classList.toggle('hidden',!K||b.kind!=='p');
+  if(!K||b.kind!=='p'){el.classList.add('hidden');$('a').style.display='';$('q').style.fontSize='';return}
+  $('a').style.display='none';$('q').style.fontSize='17px';el.classList.remove('hidden');el.scrollTop=0;
+  K.forEach(w=>{if(w[1]>=b.start-0.01&&w[1]<b.end-0.01){const s=document.createElement('span');s.textContent=w[0]+' ';el.appendChild(s);kSp.push(s);kSt.push(w[1])}});
+}
+let karaFrame=0;
+function stopKara(){if(karaFrame)cancelAnimationFrame(karaFrame);karaFrame=0}
+function startKara(){stopKara();if(!au.paused&&!document.hidden)karaFrame=requestAnimationFrame(kTick)}
+function kTick(){
+  karaFrame=0;if(au.paused||document.hidden)return;
+  if(cur&&blocks.length&&blockAt(au.currentTime)!==idx)ui(au.currentTime);
+  if(kSp.length){const t=au.currentTime-syncOffset;let c=-1;for(let i=0;i<kSt.length;i++){if(kSt[i]<=t)c=i;else break}
+    if(c!==kCur){kCur=c;kSp.forEach((s,i)=>{s.className=i<c?'d':(i===c?'n':'')});
+      if(c>=0){const el=$('kara');el.scrollTop=Math.max(0,kSp[c].offsetTop-el.clientHeight/3)}}}
+  karaFrame=requestAnimationFrame(kTick);
+}
+au.addEventListener('play',startKara);au.addEventListener('pause',stopKara);au.addEventListener('ended',stopKara);document.addEventListener('visibilitychange',()=>{document.hidden?stopKara():startKara()});
+function setMeta(b){
+  try{if('mediaSession'in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:b.q||'Drill',artist:tracks[cur].meta.title,album:'Drill Player'})}}catch(e){}
+}
+function repeat(){const t=au.currentTime;const i=blockAt(t);const b=blocks[i];if(!b)return;au.currentTime=b.start;if(au.paused)safePlay()}
+function jump(dir){
+  const t=au.currentTime;const i=blockAt(t);const list=nav();if(!list.length)return;
+  if(dir<0){const b=blocks[i];if(b&&t-b.start>2.5){au.currentTime=b.start;return}
+    let j=list.findIndex(x=>x===b);j=Math.max(0,j-1);au.currentTime=list[j].start}
+  else{const b=blocks[i];let j=list.findIndex(x=>x===b);if(j<0){j=list.findIndex(x=>x.start>t)-1}
+    const nx=list[Math.min(list.length-1,j+1)];if(nx)au.currentTime=nx.start}
+  if(au.paused)safePlay();
+}
+function nextHard(from){
+  const hs=qa.filter((b,k)=>hardSet.has(k)).sort((a,b)=>a.start-b.start);
+  return hs.find(b=>b.start>from+0.1);
+}
+function renderItems(){
+  $('items').innerHTML='';
+  blocks.forEach((b,i)=>{if(b.kind==='s')return;const d=document.createElement('div');d.className='item';d.dataset.i=i;
+    const n=b.kind==='q'?qa.indexOf(b)+1:(b.kind==='p'?'▶':(b.kind==='t'?'📖':'🗣'));
+    d.innerHTML='<b>'+n+'</b><span>'+(b.q||'').replace(/</g,'&lt;')+'</span>'+(b.kind==='q'&&hardSet.has(qa.indexOf(b))?'<span class="flag">✗</span>':'');
+    d.onclick=()=>{au.currentTime=b.start;safePlay();$('items').parentElement.open=false;window.scrollTo(0,0)};
+    $('items').appendChild(d)});
+}
+function updateOnly(){$('only').textContent='Only my hard ones ('+hardSet.size+')';$('only').classList.toggle('on',onlyHard)}
+$('revealAnswer').onclick=()=>{answerRevealed=!answerRevealed;ui(au.currentTime)};
+$('repeat').onclick=repeat;$('prev').onclick=()=>jump(-1);$('next').onclick=()=>jump(1);
+$('play').onclick=()=>{au.paused?safePlay():au.pause()};
+$('hard').onclick=()=>{const b=blocks[blockAt(au.currentTime)];if(!b||b.kind!=='q')return;const k=qa.indexOf(b);hardSet.has(k)?hardSet.delete(k):hardSet.add(k);ls('hard_'+cur,[...hardSet]);renderItems();updateOnly();ui(au.currentTime)};
+$('got').onclick=()=>{const b=blocks[blockAt(au.currentTime)];if(b&&b.kind==='q'){const k=qa.indexOf(b);hardSet.delete(k);ls('hard_'+cur,[...hardSet]);renderItems();updateOnly()}jump(1)};
+$('only').onclick=()=>{onlyHard=!onlyHard;if(onlyHard&&!hardSet.size){onlyHard=false;alert('Mark some questions as Hard first.')}updateOnly()};
+[['sp1',1],['sp2',1.15],['sp3',1.3]].forEach(([id,r])=>{$(id).onclick=()=>{au.playbackRate=r;['sp1','sp2','sp3'].forEach(x=>$(x).classList.toggle('on',x===id))}});
+$('sp1').classList.add('on');
+$('again').onclick=e=>{e.preventDefault();$('player').classList.add('hidden');$('pick').classList.remove('hidden');au.pause()};
+au.addEventListener('timeupdate',()=>{
+  ui(au.currentTime);
+  if(onlyHard){const b=blocks[blockAt(au.currentTime)];if(b&&b.kind==='q'&&hardSet.has(qa.indexOf(b))){}
+    else{const nx=nextHard(au.currentTime);if(nx)au.currentTime=nx.start;else au.pause()}
+    if(b&&b.kind==='q'&&hardSet.has(qa.indexOf(b))&&au.currentTime>=b.end-0.2){const nx=nextHard(b.start);if(nx)au.currentTime=nx.start;else au.pause()}}
+});
+au.addEventListener('play',async()=>{$('play').textContent='❚❚ PAUSE';try{if('wakeLock'in navigator)wake=await navigator.wakeLock.request('screen')}catch(e){}});
+au.addEventListener('pause',()=>{$('play').textContent='▶ PLAY';try{wake&&wake.release()}catch(e){}});
+au.addEventListener('ended',()=>{$('play').textContent='▶ PLAY'});
+if('mediaSession'in navigator){
+  const set=(a,f)=>{try{navigator.mediaSession.setActionHandler(a,f)}catch(e){}};
+  set('previoustrack',repeat);set('nexttrack',()=>jump(1));set('seekbackward',repeat);set('seekforward',()=>jump(1));
+  set('play',()=>safePlay());set('pause',()=>au.pause());
+}
+document.addEventListener('keydown',e=>{if(!cur||/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName)||e.target.isContentEditable)return;if(e.code==='Space'){e.preventDefault();$('play').click()}else if(e.key==='r'){repeat()}else if(e.key==='ArrowRight'){jump(1)}else if(e.key==='ArrowLeft'){jump(-1)}});
+$('file').addEventListener('change',async e=>{
+  const files=[...e.target.files];$('pickmsg').textContent='Reading audio…';let selected=null;
+  for(const f of files){try{if(await addFile(f))selected=(await readMarkers(f)).id}catch(error){$('pickmsg').textContent='Could not read '+f.name+'. Choose a valid drill MP3.'}}
+  if(selected){$('pickmsg').textContent='';renderTabs();select(selected)}e.target.value='';
+});
+au.addEventListener('error',()=>notice('This audio could not be read. Choose the original MP3 again.'));
+(async()=>{
+  const saved=await idbAll();
+  Object.keys(saved).forEach(k=>{if(saved[k]&&saved[k].meta&&saved[k].blob)tracks[k]=saved[k]});
+  if(Object.keys(tracks).length){renderTabs();$('pickmsg').innerHTML='Saved on this phone. Tap a drill above, or choose files again.'}
+})();
+</script>
+<script src="./drill-engine.js"></script>
+<script src="./generator.js"></script>
+<script>if('serviceWorker' in navigator && location.protocol !== 'file:'){navigator.serviceWorker.register('./sw.js').catch(()=>{});}</script></body>
+</html>
